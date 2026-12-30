@@ -4,7 +4,7 @@
   "meta": "FREELANCE · DEC 2024 – MAY 2025",
   "categories": ["Mobile"],
   "status": "archived",
-  "order": 4,
+  "order": 5,
   "cover": { "src": "/images/projects/duyu/cover.webp", "alt": "DuYu app screens" },
   "headline": "DuYu: a goal-based investing app for a fintech startup",
   "intro": "A freelance build for an early-stage startup. The founder owned the product, designs and backend; I built the cross-platform mobile app. The startup didn't go live.",

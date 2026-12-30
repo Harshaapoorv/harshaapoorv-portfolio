@@ -1,5 +1,5 @@
 import type { Route } from "./+types/home";
-import { ChapterCard, ProjectCard } from "~/components/cards";
+import { ArticleCard, ChapterCard, ProjectCard } from "~/components/cards";
 import { ResumeMenu } from "~/components/layout";
 import { CtaBubble, Marquee, RoleCycler, StatsGrid } from "~/components/sections";
 import {
@@ -12,7 +12,8 @@ import {
   SpeechBubble,
   Stamp,
 } from "~/components/ui";
-import { featuredProjects, projects, site } from "~/content";
+import { articles, featuredProjects, projects, site } from "~/content";
+import { cn } from "~/lib/cn";
 import { seo } from "~/lib/seo";
 
 export const meta: Route.MetaFunction = () => seo({ path: "/" });
@@ -120,7 +121,13 @@ export default function Home() {
             }
           />
         </Reveal>
-        <ul className="mt-8 grid gap-7 md:grid-cols-2 lg:grid-cols-3">
+        {/* Three across when the count divides by three, otherwise a 2-up grid so no card sits alone. */}
+        <ul
+          className={cn(
+            "mt-8 grid gap-7 md:grid-cols-2",
+            featuredProjects.length % 3 === 0 && "lg:grid-cols-3",
+          )}
+        >
           {featuredProjects.map((p, i) => (
             <Reveal as="li" key={p.slug} delay={i * 90}>
               <ProjectCard project={p} />
@@ -142,6 +149,31 @@ export default function Home() {
           ))}
         </ol>
       </Container>
+
+      {/* ───── In the news ───── */}
+      {articles.length > 0 && (
+        <Container as="section" aria-labelledby="articles-heading" className="py-12">
+          <Reveal>
+            <SectionHeading
+              id="articles-heading"
+              label={site.articles.label}
+              title={site.articles.heading}
+              action={
+                <ButtonLink to="/articles" variant="secondary">
+                  All articles
+                </ButtonLink>
+              }
+            />
+          </Reveal>
+          <ul className="mt-8 grid gap-7 md:grid-cols-2">
+            {articles.slice(0, 2).map((a, i) => (
+              <Reveal as="li" key={a.slug} delay={i * 90}>
+                <ArticleCard article={a} />
+              </Reveal>
+            ))}
+          </ul>
+        </Container>
+      )}
 
       <div className="mt-10">
         <Marquee items={site.marquee} />

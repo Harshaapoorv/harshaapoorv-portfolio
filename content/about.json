@@ -8,14 +8,42 @@
   "characterStats": {
     "title": "CHARACTER STATS",
     "items": [
-      { "key": "BASE", "value": "Stony Brook, NY" },
-      { "key": "CLASS", "value": "Full-stack engineer" },
-      { "key": "XP", "value": "3 yrs production" },
-      { "key": "MAIN WEAPON", "value": "React Native" },
-      { "key": "SIDEARM", "value": "Python + FastAPI" },
-      { "key": "LANGUAGES", "value": "English, Hindi, Telugu" },
-      { "key": "GRADUATING", "value": "May 2028" },
-      { "key": "QUEST", "value": "Summer 2027 internship" }
+      {
+        "key": "BASE",
+        "value": "Stony Brook, NY"
+      },
+      {
+        "key": "CLASS",
+        "value": "Full-stack engineer"
+      },
+      {
+        "key": "XP",
+        "value": "3 yrs production"
+      },
+      {
+        "key": "MAIN WEAPON",
+        "value": "React Native"
+      },
+      {
+        "key": "SIDEARM",
+        "value": "Python + FastAPI"
+      },
+      {
+        "key": "LANGUAGES",
+        "value": "English, Hindi, Telugu"
+      },
+      {
+        "key": "GPA",
+        "value": "3.89 / 4.0"
+      },
+      {
+        "key": "GRADUATING",
+        "value": "May 2028"
+      },
+      {
+        "key": "QUEST",
+        "value": "Summer 2027 internship"
+      }
     ]
   },
   "journey": {
@@ -59,7 +87,7 @@
       {
         "year": "2026 · FALL",
         "title": "Stony Brook",
-        "text": "MS CS (AI/ML). Graduate TA for CSE 312. Secretary of the CP Club."
+        "text": "MS CS (AI/ML): 3.89 GPA in semester one and a data science project on startup logos. Graduate TA for CSE 312. Secretary of the CP Club."
       }
     ]
   },
@@ -70,7 +98,7 @@
         "school": "Stony Brook University",
         "degree": "MS, Computer Science (AI/ML)",
         "period": "2026 – 2028",
-        "detail": "Graduate Teaching Assistant · CP Club Secretary"
+        "detail": "GPA 3.89 / 4.0 · Fall 2026: Data Science Fundamentals (A), Artificial Intelligence (A-)"
       },
       {
         "school": "SRKR Engineering College",
@@ -99,7 +127,19 @@
         "name": "BACKEND & DATA",
         "items": ["Python", "FastAPI", "SQLAlchemy", "Alembic", "Pydantic", "PostgreSQL", "Redis", "AWS S3"]
       },
-      { "name": "ML", "items": ["scikit-learn", "NLTK", "NLP", "text classification", "model evaluation"] },
+      {
+        "name": "ML",
+        "items": [
+          "scikit-learn",
+          "NLTK",
+          "NLP",
+          "text classification",
+          "CLIP",
+          "DINOv2",
+          "statistical testing",
+          "model evaluation"
+        ]
+      },
       {
         "name": "TOOLS",
         "items": ["Git", "Jest", "Xcode", "Android Studio", "Firebase", "Figma", "Render", "Vercel"]
@@ -119,7 +159,7 @@
   "offTheClock": {
     "heading": "When I'm off the clock",
     "items": [
-      "Playing for the Stony Brook competitive cricket team",
+      "Bowling for the Stony Brook cricket club, 2026 Eastern Championship semifinalists",
       "Running contests as Secretary of the CP Club",
       "Volunteered with NSS: rural dental camps and cleanliness drives"
     ]

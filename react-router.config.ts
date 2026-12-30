@@ -15,6 +15,7 @@ export default {
       "/about",
       "/experience",
       "/projects",
+      "/articles",
       "/contact",
       "/404",
       ...slugs("projects").map((s) => `/projects/${s}`),

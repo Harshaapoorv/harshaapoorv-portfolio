@@ -4,7 +4,7 @@
   "meta": "COLLEGE · FEB – MAR 2022",
   "categories": ["Frontend"],
   "status": "shipped",
-  "order": 8,
+  "order": 9,
   "cover": { "src": "/images/projects/food-menu/cover.webp", "alt": "Food menu web app home page" },
   "headline": "A food menu site, in plain HTML, CSS and JavaScript",
   "intro": "An early web project: a responsive menu site with clean visuals and category filters.",

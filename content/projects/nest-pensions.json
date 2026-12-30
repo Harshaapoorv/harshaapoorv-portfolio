@@ -5,7 +5,7 @@
   "categories": ["Mobile"],
   "status": "shipped",
   "featured": true,
-  "order": 3,
+  "order": 4,
   "cover": { "src": "/images/projects/nest-pensions/cover.webp", "alt": "NEST Pensions mobile app" },
   "headline": "NEST Pensions: a UK pensions app from the first commit",
   "intro": "A React Native app for savers in NEST, a UK workplace pension scheme: check balances, track contributions and manage accounts. I worked on it at TCS from its first commit to 100K+ downloads.",

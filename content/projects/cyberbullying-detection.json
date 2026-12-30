@@ -4,7 +4,7 @@
   "meta": "CAPSTONE · 2022–23",
   "categories": ["AI/ML"],
   "status": "archived",
-  "order": 5,
+  "order": 6,
   "cover": {
     "src": "/images/projects/cyberbullying-detection/cover.webp",
     "alt": "Cyberbullying detection project"

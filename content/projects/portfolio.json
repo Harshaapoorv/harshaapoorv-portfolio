@@ -4,7 +4,7 @@
   "meta": "PERSONAL · 2025 – NOW",
   "categories": ["Frontend"],
   "status": "shipped",
-  "order": 6,
+  "order": 7,
   "badge": "YOU ARE HERE",
   "headline": "This site: a portfolio built like a product",
   "intro": "Version 2 of my portfolio. Every page is pre-rendered, every word and image comes from validated JSON, and the whole thing is built from reusable components.",
