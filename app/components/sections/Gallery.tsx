@@ -61,7 +61,11 @@ export function Gallery({ images }: { images: Image[] }) {
         figure(
           img,
           i,
-          phone ? "aspect-[9/20] object-cover object-top" : "aspect-[3/2] object-contain bg-paper",
+          phone
+            ? "aspect-[9/20] object-cover object-top"
+            : images.length === 1
+              ? "h-auto"
+              : "aspect-[3/2] object-contain bg-paper",
         ),
       )}
     </div>
