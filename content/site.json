@@ -22,8 +22,8 @@
       "to": "/projects"
     },
     {
-      "label": "Articles",
-      "to": "/articles"
+      "label": "Spotlight",
+      "to": "/spotlight"
     },
     {
       "label": "Contact",
@@ -212,14 +212,14 @@
       "heading": "This panel is missing from the comic.",
       "text": "The page you're looking for doesn't exist or has moved."
     },
-    "articles": {
-      "label": "IN THE NEWS",
-      "heading": "Articles",
-      "intro": "Stories about the teams and clubs I'm part of at Stony Brook, from SBU News."
+    "spotlight": {
+      "label": "IN THE NEWS · ON TV · LIVE",
+      "heading": "Spotlight",
+      "intro": "News coverage, live streams and TV appearances: moments outside work that I'm proud of. Each one has its own page with the story, photos and videos."
     }
   },
-  "articles": {
-    "label": "IN THE NEWS",
-    "heading": "Articles"
+  "spotlight": {
+    "label": "IN THE NEWS · ON TV · LIVE",
+    "heading": "Spotlight"
   }
 }

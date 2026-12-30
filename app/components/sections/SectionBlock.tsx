@@ -2,6 +2,7 @@ import type { Section } from "~/content/schema";
 import { InfoCard } from "~/components/cards";
 import { Label, Reveal } from "~/components/ui";
 import { Gallery } from "./Gallery";
+import { VideoEmbed } from "./VideoEmbed";
 import { Timeline } from "./Timeline";
 
 export const sectionId = (title: string) =>
@@ -75,5 +76,13 @@ function SectionBody({ section }: { section: Section }) {
       return <Timeline items={section.items} />;
     case "gallery":
       return <Gallery images={section.images} />;
+    case "video":
+      return (
+        <div className={section.videos.length > 1 ? "grid gap-7 md:grid-cols-2" : "max-w-[880px]"}>
+          {section.videos.map((v) => (
+            <VideoEmbed key={v.id} video={v} />
+          ))}
+        </div>
+      );
   }
 }

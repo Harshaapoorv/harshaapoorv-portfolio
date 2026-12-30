@@ -7,13 +7,13 @@ import siteJson from "@content/site.json";
 import aboutJson from "@content/about.json";
 import {
   aboutSchema,
-  articleSchema,
   experienceSchema,
   projectSchema,
   siteSchema,
-  type Article,
+  spotlightSchema,
   type Experience,
   type Project,
+  type Spotlight,
 } from "./schema";
 
 function parse<T extends z.ZodType>(schema: T, data: unknown, file: string): z.infer<T> {
@@ -51,10 +51,21 @@ export const experiences: Experience[] = loadCollection(
   experienceSchema,
 ).sort((a, b) => a.order - b.order);
 
-export const articles: Article[] = loadCollection(
-  import.meta.glob("/content/articles/*.json", { eager: true, import: "default" }),
-  articleSchema,
+export const spotlight: Spotlight[] = loadCollection(
+  import.meta.glob("/content/spotlight/*.json", { eager: true, import: "default" }),
+  spotlightSchema,
 ).sort((a, b) => b.date.localeCompare(a.date));
+
+export const getSpotlight = (slug: string) => spotlight.find((s) => s.slug === slug);
+
+/** YouTube thumbnail for a video id. */
+export const youtubeThumb = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+
+/** First video in an item's sections, if any. */
+export function firstVideo(item: Spotlight) {
+  for (const s of item.sections) if (s.type === "video") return s.videos[0];
+  return undefined;
+}
 
 export const featuredProjects = projects.filter((p) => p.featured);
 

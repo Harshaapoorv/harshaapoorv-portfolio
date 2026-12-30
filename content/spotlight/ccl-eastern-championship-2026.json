@@ -1,0 +1,117 @@
+{
+  "title": "Semifinals at the CCL Eastern Championship with SBU Cricket",
+  "kind": "event",
+  "date": "2026-11-08",
+  "tag": "CRICKET",
+  "source": "Collegiate Cricket League",
+  "summary": "Representing Stony Brook at the Collegiate Cricket League's 2026 Eastern Championship: four straight group-stage wins, a top-four finish, and Player of the Match against Virginia Tech.",
+  "relation": "Bowler for SBU Cricket Club. Player of the Match against Virginia Tech, and joint second-highest wicket-taker for SBU.",
+  "cover": {
+    "src": "/images/spotlight/ccl-eastern-championship/team.webp",
+    "alt": "The Stony Brook University cricket team in white kits on the field at sunset"
+  },
+  "stats": [
+    { "value": "3/9", "label": "Player of the Match vs Virginia Tech, in 2 overs", "tone": "yellow" },
+    { "value": "6", "label": "wickets in 5 innings" },
+    { "value": "9th", "label": "among the tournament's wicket-takers" },
+    { "value": "10.83", "label": "best bowling average among SBU bowlers", "tone": "blue" }
+  ],
+  "highlights": [
+    "Player of the Match against Virginia Tech: 3 wickets for 9 runs in 2 overs",
+    "SBU won four straight group-stage matches to finish in the top four",
+    "6 wickets in 5 innings, 9th among the tournament's wicket-takers",
+    "Joint second-highest wicket-taker for SBU",
+    "Best bowling average (10.83) and strike rate (8.0) among SBU bowlers",
+    "Our group matches were streamed live, and SBU News covered the run"
+  ],
+  "links": [
+    {
+      "label": "Read the SBU News story",
+      "url": "https://news.stonybrook.edu/university/sbu-cricket-club-reaches-semifinals-at-eastern-championship/",
+      "primary": true
+    },
+    {
+      "label": "My LinkedIn post",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7543093441287823360/"
+    }
+  ],
+  "sections": [
+    {
+      "type": "video",
+      "title": "Watch the live streams",
+      "videos": [
+        {
+          "id": "ilzxrSSSfgk",
+          "title": "Match 8 · Stony Brook vs Princeton",
+          "caption": "Group A, Saturday, November 7, 2026. Streamed live by the Collegiate Cricket League.",
+          "thumbnail": "title"
+        },
+        {
+          "id": "Jt8Zr2s56pg",
+          "title": "Match 10 · Pittsburgh vs Stony Brook",
+          "caption": "Group A, Sunday, November 8, 2026. Streamed live by the Collegiate Cricket League.",
+          "thumbnail": "title"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "title": "The tournament",
+      "paragraphs": [
+        "One of the highlights of my first semester at Stony Brook was representing the university at the Collegiate Cricket League (CCL) Eastern Championship 2026. Our SBU Cricket Club won four consecutive group-stage matches against leading university teams from across the region and reached the semifinals, finishing in the top four.",
+        "My standout moment came against Virginia Tech on November 6: 3 wickets for 9 runs in 2 overs, and Player of the Match as we chased down 86 to win by 6 wickets. Across the tournament I took 6 wickets in 5 innings, 9th among the tournament's wicket-takers, with the best bowling average (10.83) and strike rate (8.0) among SBU's bowlers."
+      ]
+    },
+    {
+      "type": "text",
+      "title": "What it taught me",
+      "paragraphs": [
+        "Beyond the numbers, the tournament reinforced lessons that carry well past the cricket field: staying composed under pressure, adapting to changing situations, taking ownership, and contributing to a shared goal. Whether on the field or in an engineering team, individual excellence means little without collective success."
+      ]
+    },
+    {
+      "type": "gallery",
+      "title": "Photos and scorecards",
+      "images": [
+        {
+          "src": "/images/spotlight/ccl-eastern-championship/team.webp",
+          "alt": "The Stony Brook University cricket team posing on the field",
+          "caption": "SBU Cricket Club"
+        },
+        {
+          "src": "/images/spotlight/ccl-eastern-championship/player-of-the-match.webp",
+          "alt": "Player of the Match graphic: Harsha Apoorv Merapureddy, 3 for 9 in 2 overs, Virginia Tech vs Stony Brook",
+          "caption": "Player of the Match vs Virginia Tech",
+          "shape": "phone"
+        },
+        {
+          "src": "/images/spotlight/ccl-eastern-championship/scorecard-virginia-tech.webp",
+          "alt": "Scorecard: Virginia Tech 86/7, Stony Brook 87/4, Stony Brook won by 6 wickets",
+          "caption": "Scorecard: SBU won by 6 wickets",
+          "shape": "phone"
+        },
+        {
+          "src": "/images/spotlight/ccl-eastern-championship/tournament-wickets.webp",
+          "alt": "Tournament most-wickets table with Harsha in 9th place",
+          "caption": "9th in tournament wickets",
+          "shape": "phone"
+        },
+        {
+          "src": "/images/spotlight/ccl-eastern-championship/my-bowling-stats.webp",
+          "alt": "Harsha's tournament bowling statistics: 7 matches, 5 innings, 6 wickets, average 10.83",
+          "caption": "My tournament bowling stats",
+          "shape": "phone"
+        },
+        {
+          "src": "/images/spotlight/ccl-eastern-championship/sbu-bowling-leaders.webp",
+          "alt": "SBU player stats: Harsha leads for best bowling average and best strike rate",
+          "caption": "SBU leaders: best average and strike rate",
+          "shape": "phone"
+        }
+      ]
+    }
+  ],
+  "seo": {
+    "description": "Harsha Apoorv at the CCL Eastern Championship 2026 with SBU Cricket Club: semifinals, Player of the Match vs Virginia Tech (3/9), 6 wickets in 5 innings."
+  }
+}

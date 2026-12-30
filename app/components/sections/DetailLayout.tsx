@@ -7,15 +7,17 @@ import { SectionBlock } from "./SectionBlock";
 export function DetailLayout({
   sections,
   role,
+  roleLabel,
   stack,
 }: {
   sections: Section[];
   role?: string;
+  roleLabel?: string;
   stack: string[];
 }) {
-  // Galleries of phone screenshots read best full width, above the two-column part.
+  // A leading gallery or video reads best full width, above the two-column part.
   const [lead, ...rest] = sections;
-  const leadIsGallery = lead?.type === "gallery";
+  const leadIsGallery = lead?.type === "gallery" || lead?.type === "video";
   const body = leadIsGallery ? rest : sections;
   return (
     <Container className="flex flex-col gap-14 pt-12">
@@ -26,7 +28,7 @@ export function DetailLayout({
             <SectionBlock key={s.title} section={s} index={i + (leadIsGallery ? 1 : 0)} />
           ))}
         </div>
-        <DetailSidebar sections={sections} role={role} stack={stack} />
+        <DetailSidebar sections={sections} role={role} roleLabel={roleLabel} stack={stack} />
       </div>
     </Container>
   );

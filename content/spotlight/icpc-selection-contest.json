@@ -1,0 +1,27 @@
+{
+  "title": "Stony Brook Programmers Compete for a Spot on the ICPC Regional Teams",
+  "kind": "article",
+  "date": "2026-10-28",
+  "tag": "COMPETITIVE PROGRAMMING",
+  "source": "SBU News",
+  "summary": "CompProg's four-hour ICPC selection contest: nine algorithm problems, with the top performers forming Stony Brook's teams for the Greater New York Regional.",
+  "relation": "From the Competitive Programming Club, where I'm Secretary.",
+  "links": [
+    {
+      "label": "Read the SBU News story",
+      "url": "https://news.stonybrook.edu/computer-science/stony-brook-programmers-compete-for-a-spot-on-the-icpc-regional-teams/",
+      "primary": true
+    },
+    { "label": "My CP Club role", "url": "/experience/cp-club-secretary" }
+  ],
+  "sections": [
+    {
+      "type": "text",
+      "title": "The story",
+      "paragraphs": [
+        "Every fall, Stony Brook's Competitive Programming Club (CompProg) runs a selection contest to build the university's ICPC teams. This year's was a four-hour contest of nine algorithm problems on HackerRank, ranked by problems solved and then by time.",
+        "The top performers are grouped into teams of three that train together for the ICPC Greater New York Regional, with the strongest aiming for the 2027 ICPC World Finals."
+      ]
+    }
+  ]
+}

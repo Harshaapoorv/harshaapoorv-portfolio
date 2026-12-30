@@ -1,4 +1,4 @@
-export { ArticleCard } from "./ArticleCard";
+export { SpotlightCard } from "./SpotlightCard";
 export { ChapterCard } from "./ChapterCard";
 export { ExperienceCard } from "./ExperienceCard";
 export { InfoCard } from "./InfoCard";

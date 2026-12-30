@@ -38,9 +38,9 @@ export default function About() {
         <Reveal>
           <SectionHeading id="journey" title={about.journey.heading} />
         </Reveal>
-        <ol className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {about.journey.items.map((j, i) => (
-            <Reveal as="li" key={j.year} delay={(i % 4) * 70}>
+            <Reveal as="li" key={j.year} delay={(i % 3) * 70}>
               <Panel className="relative h-full p-5 pt-6">
                 <span className="absolute -top-4 left-4 rounded-lg ink-border bg-pop px-2.5 py-0.5 font-comic text-xl tracking-wide">
                   {j.year}

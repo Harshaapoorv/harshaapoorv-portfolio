@@ -1,5 +1,5 @@
 import type { Route } from "./+types/home";
-import { ArticleCard, ChapterCard, ProjectCard } from "~/components/cards";
+import { ChapterCard, ProjectCard, SpotlightCard } from "~/components/cards";
 import { ResumeMenu } from "~/components/layout";
 import { CtaBubble, Marquee, RoleCycler, StatsGrid } from "~/components/sections";
 import {
@@ -12,7 +12,7 @@ import {
   SpeechBubble,
   Stamp,
 } from "~/components/ui";
-import { articles, featuredProjects, projects, site } from "~/content";
+import { featuredProjects, projects, site, spotlight } from "~/content";
 import { cn } from "~/lib/cn";
 import { seo } from "~/lib/seo";
 
@@ -150,25 +150,25 @@ export default function Home() {
         </ol>
       </Container>
 
-      {/* ───── In the news ───── */}
-      {articles.length > 0 && (
-        <Container as="section" aria-labelledby="articles-heading" className="py-12">
+      {/* ───── Spotlight ───── */}
+      {spotlight.length > 0 && (
+        <Container as="section" aria-labelledby="spotlight-heading" className="py-12">
           <Reveal>
             <SectionHeading
-              id="articles-heading"
-              label={site.articles.label}
-              title={site.articles.heading}
+              id="spotlight-heading"
+              label={site.spotlight.label}
+              title={site.spotlight.heading}
               action={
-                <ButtonLink to="/articles" variant="secondary">
-                  All articles
+                <ButtonLink to="/spotlight" variant="secondary">
+                  All of Spotlight
                 </ButtonLink>
               }
             />
           </Reveal>
-          <ul className="mt-8 grid gap-7 md:grid-cols-2">
-            {articles.slice(0, 2).map((a, i) => (
-              <Reveal as="li" key={a.slug} delay={i * 90}>
-                <ArticleCard article={a} />
+          <ul className="mt-8 grid gap-7 md:grid-cols-2 lg:grid-cols-3">
+            {spotlight.slice(0, 3).map((s, i) => (
+              <Reveal as="li" key={s.slug} delay={i * 90}>
+                <SpotlightCard item={s} />
               </Reveal>
             ))}
           </ul>

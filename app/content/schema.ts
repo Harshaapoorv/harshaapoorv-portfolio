@@ -37,6 +37,20 @@ export const statSchema = z.object({
 /** Categories drive the filter chips on /projects and the role list on the home page. */
 export const categorySchema = z.enum(["Mobile", "Frontend", "Backend", "Full Stack", "AI/ML"]);
 
+/** A YouTube video, shown as a click-to-play embed. `id` is the part after youtu.be/ or watch?v=. */
+export const videoSchema = z.object({
+  id: z.string().regex(/^[A-Za-z0-9_-]{11}$/, "must be an 11-character YouTube video id"),
+  title: text,
+  caption: z.string().optional(),
+  /** Start the video this many seconds in. */
+  start: z.number().int().nonnegative().optional(),
+  /**
+   * "youtube" shows the video's own thumbnail; "title" shows a comic title card instead,
+   * for channels whose thumbnails don't match the video.
+   */
+  thumbnail: z.enum(["youtube", "title"]).default("youtube"),
+});
+
 /** Reusable section blocks shared by project and experience detail pages. */
 export const sectionSchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("text"), title: text, paragraphs: z.array(text).min(1) }),
@@ -57,6 +71,11 @@ export const sectionSchema = z.discriminatedUnion("type", [
     items: z.array(z.object({ date: text, text: text })).min(1),
   }),
   z.object({ type: z.literal("gallery"), title: text, images: z.array(imageSchema).min(1) }),
+  z.object({
+    type: z.literal("video"),
+    title: text,
+    videos: z.array(videoSchema).min(1),
+  }),
 ]);
 
 export const projectSchema = z.object({
@@ -103,19 +122,32 @@ export const experienceSchema = z.object({
   seo: z.object({ description: text }).optional(),
 });
 
-/** A news story or article about something Harsha is part of. File name = slug. */
-export const articleSchema = z.object({
+/**
+ * A Spotlight item: a news article, TV appearance, live stream or event Harsha was part of.
+ * File name = slug; each item gets its own page at /spotlight/<slug>.
+ */
+export const spotlightSchema = z.object({
   title: text,
-  url: z.string().url(),
-  source: text,
-  /** Publication date, YYYY-MM-DD. Articles are listed newest first. */
+  kind: z.enum(["article", "tv", "live-stream", "event"]),
+  /** Date used for ordering (newest first) and shown on the card, YYYY-MM-DD. */
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "must be YYYY-MM-DD"),
-  /** Short label shown on the card's comic panel, e.g. "CRICKET". */
+  /** Short label on the card's comic panel, e.g. "CRICKET". */
   tag: text,
-  /** One or two sentences in Harsha's words, not quoted from the article. */
+  /** Where it appeared, e.g. "SBU News" or "ETV Telugu". */
+  source: text,
+  /** One or two sentences for the card, in Harsha's words. */
   summary: text,
-  /** How Harsha is connected to the story. */
+  /** How Harsha is connected to it. Shown on the card and in the page's side panel. */
   relation: text,
+  /** Card and page image. Without one, a video item uses its YouTube thumbnail. */
+  cover: imageSchema.optional(),
+  /** Big numbers to highlight at the top of the page. */
+  stats: z.array(statSchema).default([]),
+  /** Things worth calling out, shown as a highlights list. */
+  highlights: z.array(text).default([]),
+  links: z.array(linkSchema).default([]),
+  sections: z.array(sectionSchema).default([]),
+  seo: z.object({ description: text }).optional(),
 });
 
 const navItem = z.object({ label: text, to: publicPath });
@@ -147,7 +179,7 @@ export const siteSchema = z.object({
   }),
   stats: z.array(statSchema).min(1),
   featured: z.object({ label: text, heading: text }),
-  articles: z.object({ label: text, heading: text }),
+  spotlight: z.object({ label: text, heading: text }),
   chapters: z.object({
     label: text,
     heading: text,
@@ -159,7 +191,7 @@ export const siteSchema = z.object({
   pages: z.object({
     experience: z.object({ label: text, heading: text, intro: text }),
     projects: z.object({ label: text, heading: text, intro: text }),
-    articles: z.object({ label: text, heading: text, intro: text }),
+    spotlight: z.object({ label: text, heading: text, intro: text }),
     contact: z.object({
       label: text,
       heading: text,
@@ -200,6 +232,7 @@ export type Category = z.infer<typeof categorySchema>;
 export type Section = z.infer<typeof sectionSchema>;
 export type Project = z.infer<typeof projectSchema> & { slug: string };
 export type Experience = z.infer<typeof experienceSchema> & { slug: string };
-export type Article = z.infer<typeof articleSchema> & { slug: string };
+export type Spotlight = z.infer<typeof spotlightSchema> & { slug: string };
+export type Video = z.infer<typeof videoSchema>;
 export type Site = z.infer<typeof siteSchema>;
 export type About = z.infer<typeof aboutSchema>;

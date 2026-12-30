@@ -11,3 +11,4 @@ export { RoleCycler } from "./RoleCycler";
 export { SectionBlock } from "./SectionBlock";
 export { StatsGrid } from "./StatsGrid";
 export { Timeline } from "./Timeline";
+export { VideoEmbed } from "./VideoEmbed";

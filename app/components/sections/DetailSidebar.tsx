@@ -6,10 +6,12 @@ import { sectionId } from "./SectionBlock";
 export function DetailSidebar({
   sections,
   role,
+  roleLabel = "MY ROLE",
   stack,
 }: {
   sections: Section[];
   role?: string;
+  roleLabel?: string;
   stack: string[];
 }) {
   return (
@@ -33,7 +35,7 @@ export function DetailSidebar({
       )}
       {role && (
         <Panel tone="yellow" shadow="sm" className="p-5">
-          <Label tone="ink">MY ROLE</Label>
+          <Label tone="ink">{roleLabel}</Label>
           <p className="mt-2 leading-relaxed">{role}</p>
         </Panel>
       )}
