@@ -16,8 +16,8 @@ export function ProjectCard({
   const Heading = headingLevel;
   const stamp = statusStamp[project.status];
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-[18px] ink-border bg-paper shadow-comic lift">
-      <div className="relative aspect-[16/9] overflow-hidden border-b-[3px] border-ink">
+    <article className="group relative flex h-full flex-col rounded-[18px] ink-border bg-paper shadow-comic lift">
+      <div className="relative aspect-[16/9] overflow-hidden rounded-t-[15px] border-b-[3px] border-ink">
         {project.cover ? (
           <img
             src={project.cover.src}
