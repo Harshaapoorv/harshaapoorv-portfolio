@@ -17,8 +17,8 @@ export function SpotlightCard({
   const img = spotlightImage(item);
   const hasVideo = item.sections.some((s) => s.type === "video");
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-[18px] ink-border bg-paper shadow-comic lift">
-      <div className="relative aspect-[16/9] overflow-hidden border-b-[3px] border-ink">
+    <article className="group relative flex h-full flex-col rounded-[18px] ink-border bg-paper shadow-comic lift">
+      <div className="relative aspect-[16/9] overflow-hidden rounded-t-[15px] border-b-[3px] border-ink">
         {img ? (
           <img
             src={img.src}

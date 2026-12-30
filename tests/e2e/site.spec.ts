@@ -107,3 +107,19 @@ test("old /articles address is not linked anywhere", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator('a[href="/articles"]')).toHaveCount(0);
 });
+
+test("hovering a lifted button at its bottom edge stays hovered (no flicker)", async ({ page, isMobile }) => {
+  test.skip(isMobile, "hover only");
+  await page.goto("/experience/cp-club-secretary");
+  const btn = page.getByRole("link", { name: /ICPC selection contest on SBU News/ });
+  const box = (await btn.boundingBox())!;
+  // Rest the cursor 1px above the button's bottom edge, where the lift used to slide out from under it.
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height - 1);
+  await page.waitForTimeout(400);
+  const samples: boolean[] = [];
+  for (let i = 0; i < 10; i++) {
+    samples.push(await btn.evaluate((el) => el.matches(":hover")));
+    await page.waitForTimeout(60);
+  }
+  expect(samples.every(Boolean)).toBe(true);
+});
