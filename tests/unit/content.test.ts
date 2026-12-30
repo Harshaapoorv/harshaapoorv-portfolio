@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { about, articles, experiences, projects, site } from "~/content";
+import { about, experiences, projects, site, spotlight } from "~/content";
 import type { Section } from "~/content/schema";
 
 const inPublic = (p: string) => existsSync(join(process.cwd(), "public", p));
@@ -32,6 +32,7 @@ describe("content", () => {
       ...site.resumes.map((r) => r.file),
       ...projects.flatMap((p) => [p.cover?.src, ...imagesIn(p.sections)]),
       ...experiences.flatMap((e) => imagesIn(e.sections)),
+      ...spotlight.flatMap((s) => [s.cover?.src, ...imagesIn(s.sections)]),
     ].filter((f): f is string => !!f);
     const missing = files.filter((f) => !inPublic(f));
     expect(missing).toEqual([]);
@@ -43,7 +44,8 @@ describe("content", () => {
       "/about",
       "/experience",
       "/projects",
-      "/articles",
+      "/spotlight",
+      ...spotlight.map((s) => `/spotlight/${s.slug}`),
       "/contact",
       ...projects.map((p) => `/projects/${p.slug}`),
       ...experiences.map((e) => `/experience/${e.slug}`),
@@ -53,7 +55,7 @@ describe("content", () => {
       ...site.chapters.items.map((c) => c.to),
       site.cta.button.to,
       site.hero.primaryCta.to,
-      ...[...projects, ...experiences].flatMap((x) => x.links.map((l) => l.url)),
+      ...[...projects, ...experiences, ...spotlight].flatMap((x) => x.links.map((l) => l.url)),
     ].filter((u): u is string => !!u && u.startsWith("/") && !u.startsWith("/resumes/"));
     expect(internal.filter((u) => !pages.has(u))).toEqual([]);
   });
@@ -67,10 +69,13 @@ describe("content", () => {
     expect(site.resumes.filter((r) => r.default)).toHaveLength(1);
   });
 
-  it("lists articles newest first, each linking out", () => {
-    expect(articles.length).toBeGreaterThan(0);
-    const dates = articles.map((a) => a.date);
+  it("lists Spotlight newest first, each with a link out or a video", () => {
+    expect(spotlight.length).toBeGreaterThan(0);
+    const dates = spotlight.map((s) => s.date);
     expect([...dates].sort().reverse()).toEqual(dates);
-    for (const a of articles) expect(a.url).toMatch(/^https:\/\//);
+    for (const s of spotlight) {
+      const hasVideo = s.sections.some((x) => x.type === "video");
+      expect(hasVideo || s.links.length > 0).toBe(true);
+    }
   });
 });

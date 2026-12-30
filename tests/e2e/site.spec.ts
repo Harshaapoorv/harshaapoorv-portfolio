@@ -7,10 +7,11 @@ const routes = [
   "/about",
   "/experience",
   "/projects",
-  "/articles",
+  "/spotlight",
   "/contact",
   ...slugs("projects").map((s) => `/projects/${s}`),
   ...slugs("experience").map((s) => `/experience/${s}`),
+  ...slugs("spotlight").map((s) => `/spotlight/${s}`),
 ];
 
 for (const path of routes) {
@@ -93,3 +94,16 @@ for (const path of ["/", "/contact"]) {
     await expect(links).toHaveCount(0);
   });
 }
+
+test("a Spotlight video loads only when played", async ({ page }) => {
+  await page.goto("/spotlight/ccl-eastern-championship-2026");
+  await expect(page.locator("iframe")).toHaveCount(0);
+  await page.route("**/youtube-nocookie.com/**", (r) => r.fulfill({ status: 200, body: "<html></html>" }));
+  await page.getByRole("button", { name: /Play video: Match 8/ }).click();
+  await expect(page.locator("iframe")).toHaveCount(1);
+});
+
+test("old /articles address is not linked anywhere", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator('a[href="/articles"]')).toHaveCount(0);
+});

@@ -1,0 +1,30 @@
+{
+  "title": "Competing on ETV's Champion",
+  "kind": "tv",
+  "date": "2016-01-09",
+  "tag": "TELEVISION",
+  "source": "ETV Telugu",
+  "summary": "In January 2016 I was one of a handful of contestants selected to compete for a cash prize on Champion, a television show on ETV Telugu.",
+  "relation": "Selected as one of a handful of contestants on the show.",
+  "highlights": [
+    "One of only a handful of contestants selected to appear",
+    "Competed for a cash prize on television",
+    "Full episode broadcast on ETV Telugu on January 9, 2016"
+  ],
+  "links": [
+    { "label": "Watch on YouTube", "url": "https://www.youtube.com/watch?v=9GOO_SRSH80", "primary": true }
+  ],
+  "sections": [
+    {
+      "type": "video",
+      "title": "Watch the episode",
+      "videos": [
+        {
+          "id": "9GOO_SRSH80",
+          "title": "Champion · 9th January 2016 · Full Episode",
+          "caption": "Published by ETV Telugu."
+        }
+      ]
+    }
+  ]
+}

@@ -15,11 +15,12 @@ export default {
       "/about",
       "/experience",
       "/projects",
-      "/articles",
+      "/spotlight",
       "/contact",
       "/404",
       ...slugs("projects").map((s) => `/projects/${s}`),
       ...slugs("experience").map((s) => `/experience/${s}`),
+      ...slugs("spotlight").map((s) => `/spotlight/${s}`),
     ];
   },
 } satisfies Config;

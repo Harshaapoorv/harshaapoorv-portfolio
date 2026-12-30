@@ -30,6 +30,11 @@
       "source": "/pdfs/resume.pdf",
       "destination": "/resumes/Harsha_Merapureddy_SWE_Intern.pdf",
       "permanent": false
+    },
+    {
+      "source": "/articles",
+      "destination": "/spotlight",
+      "permanent": true
     }
   ]
 }

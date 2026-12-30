@@ -50,6 +50,11 @@
     "heading": "The journey, panel by panel",
     "items": [
       {
+        "year": "2016",
+        "title": "On TV",
+        "text": "Selected as one of a handful of contestants to compete for a cash prize on ETV Telugu's Champion."
+      },
+      {
         "year": "2019",
         "title": "Joins SRKR for B.Tech CSE",
         "text": "Captains the department football and basketball teams. Joins NSS and ACE."
@@ -151,6 +156,7 @@
     "items": [
       "TCS Technical Excellence Award (2025)",
       "9 TCS awards and 7 appreciations in 3 years",
+      "Player of the Match, CCL Eastern Championship 2026 (3/9 vs Virginia Tech)",
       "HackerRank 5-Star (Python) · CodinGame Legend",
       "#448, Newton's Coding Challenge (2020)",
       "WorldQuant University: Applied Data Science I (with honors)"
@@ -159,7 +165,7 @@
   "offTheClock": {
     "heading": "When I'm off the clock",
     "items": [
-      "Bowling for the Stony Brook cricket club, 2026 Eastern Championship semifinalists",
+      "Bowling for SBU Cricket Club: Player of the Match vs Virginia Tech at the 2026 CCL Eastern Championship",
       "Running contests as Secretary of the CP Club",
       "Volunteered with NSS: rural dental camps and cleanliness drives"
     ]
