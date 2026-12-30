@@ -24,7 +24,10 @@ export function ProjectCard({
             alt=""
             loading="lazy"
             decoding="async"
-            className="absolute inset-0 size-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+            className={cn(
+              "absolute inset-0 size-full transition-transform duration-300 group-hover:scale-[1.03]",
+              project.cover.fit === "contain" ? "bg-paper object-contain p-3" : "object-cover",
+            )}
           />
         ) : (
           <div className="halftone flex size-full items-center justify-center p-4">

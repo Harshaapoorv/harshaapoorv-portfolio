@@ -7,6 +7,7 @@ const routes = [
   "/about",
   "/experience",
   "/projects",
+  "/articles",
   "/contact",
   ...slugs("projects").map((s) => `/projects/${s}`),
   ...slugs("experience").map((s) => `/experience/${s}`),

@@ -4,7 +4,7 @@
   "meta": "PERSONAL · DEC 2025 – JAN 2026",
   "categories": ["Mobile"],
   "status": "shipped",
-  "order": 7,
+  "order": 8,
   "badge": "2 + 2 = 4",
   "headline": "A calculator that handles the edge cases",
   "intro": "A small React Native CLI app to practice clean state management with custom hooks.",

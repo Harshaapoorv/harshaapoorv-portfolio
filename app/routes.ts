@@ -7,6 +7,7 @@ export default [
   route("experience/:slug", "routes/experience-detail.tsx"),
   route("projects", "routes/projects.tsx"),
   route("projects/:slug", "routes/project-detail.tsx"),
+  route("articles", "routes/articles.tsx"),
   route("contact", "routes/contact.tsx"),
   route("*", "routes/not-found.tsx"),
 ] satisfies RouteConfig;

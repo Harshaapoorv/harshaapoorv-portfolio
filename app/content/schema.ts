@@ -17,6 +17,8 @@ export const imageSchema = z.object({
   caption: z.string().optional(),
   /** "wide" for banners/diagrams, "phone" for tall phone screenshots. */
   shape: z.enum(["wide", "phone"]).default("wide"),
+  /** "contain" shows the whole image (charts, diagrams) instead of cropping it to fill a card. */
+  fit: z.enum(["cover", "contain"]).default("cover"),
 });
 
 export const linkSchema = z.object({
@@ -101,6 +103,21 @@ export const experienceSchema = z.object({
   seo: z.object({ description: text }).optional(),
 });
 
+/** A news story or article about something Harsha is part of. File name = slug. */
+export const articleSchema = z.object({
+  title: text,
+  url: z.string().url(),
+  source: text,
+  /** Publication date, YYYY-MM-DD. Articles are listed newest first. */
+  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "must be YYYY-MM-DD"),
+  /** Short label shown on the card's comic panel, e.g. "CRICKET". */
+  tag: text,
+  /** One or two sentences in Harsha's words, not quoted from the article. */
+  summary: text,
+  /** How Harsha is connected to the story. */
+  relation: text,
+});
+
 const navItem = z.object({ label: text, to: publicPath });
 
 export const siteSchema = z.object({
@@ -130,6 +147,7 @@ export const siteSchema = z.object({
   }),
   stats: z.array(statSchema).min(1),
   featured: z.object({ label: text, heading: text }),
+  articles: z.object({ label: text, heading: text }),
   chapters: z.object({
     label: text,
     heading: text,
@@ -141,6 +159,7 @@ export const siteSchema = z.object({
   pages: z.object({
     experience: z.object({ label: text, heading: text, intro: text }),
     projects: z.object({ label: text, heading: text, intro: text }),
+    articles: z.object({ label: text, heading: text, intro: text }),
     contact: z.object({
       label: text,
       heading: text,
@@ -181,5 +200,6 @@ export type Category = z.infer<typeof categorySchema>;
 export type Section = z.infer<typeof sectionSchema>;
 export type Project = z.infer<typeof projectSchema> & { slug: string };
 export type Experience = z.infer<typeof experienceSchema> & { slug: string };
+export type Article = z.infer<typeof articleSchema> & { slug: string };
 export type Site = z.infer<typeof siteSchema>;
 export type About = z.infer<typeof aboutSchema>;

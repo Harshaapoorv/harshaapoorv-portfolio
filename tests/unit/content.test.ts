@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { about, experiences, projects, site } from "~/content";
+import { about, articles, experiences, projects, site } from "~/content";
 import type { Section } from "~/content/schema";
 
 const inPublic = (p: string) => existsSync(join(process.cwd(), "public", p));
@@ -43,6 +43,7 @@ describe("content", () => {
       "/about",
       "/experience",
       "/projects",
+      "/articles",
       "/contact",
       ...projects.map((p) => `/projects/${p.slug}`),
       ...experiences.map((e) => `/experience/${e.slug}`),
@@ -64,5 +65,12 @@ describe("content", () => {
 
   it("has exactly one default resume", () => {
     expect(site.resumes.filter((r) => r.default)).toHaveLength(1);
+  });
+
+  it("lists articles newest first, each linking out", () => {
+    expect(articles.length).toBeGreaterThan(0);
+    const dates = articles.map((a) => a.date);
+    expect([...dates].sort().reverse()).toEqual(dates);
+    for (const a of articles) expect(a.url).toMatch(/^https:\/\//);
   });
 });

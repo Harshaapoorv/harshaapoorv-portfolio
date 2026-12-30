@@ -1,0 +1,96 @@
+{
+  "title": "Business Logos as a Predictor of Success",
+  "summary": "Can a startup's logo predict its funding? Team research on 17,388 companies: logo features raised held-out AUROC from 0.724 to 0.732.",
+  "meta": "CSE 519 · TEAM OF 3 · FALL 2026",
+  "categories": ["AI/ML"],
+  "status": "shipped",
+  "featured": true,
+  "order": 3,
+  "cover": {
+    "src": "/images/projects/business-logos/design-score-fifths.webp",
+    "alt": "Chart: success rates rise from 62.5% to 73.4% across fifths of the logo design score",
+    "fit": "contain"
+  },
+  "headline": "Can a startup's logo predict whether it raises money?",
+  "intro": "Our final project for CSE 519: Data Science Fundamentals at Stony Brook. We built a dataset of about 46,000 companies and their logos, measured how each logo looks, and tested whether design adds anything to what industry, location and founding year already tell you.",
+  "role": "Team of three. I owned two of the results questions: how much logo features add to prediction beyond company characteristics, and the logo design ranking with its case studies.",
+  "stack": ["Python", "scikit-learn", "CLIP", "DINOv2", "ResMem", "Qwen2.5-VL", "Kaggle"],
+  "stats": [
+    { "value": "17,388", "label": "companies with known outcomes", "tone": "yellow" },
+    { "value": "0.724 → 0.732", "label": "held-out AUROC with logo features" },
+    { "value": "62.5% → 73.4%", "label": "success rate, lowest to highest design-score fifth" },
+    { "value": "p = 0.001", "label": "against 1,000 shuffled-logo runs", "tone": "blue" }
+  ],
+  "sections": [
+    {
+      "type": "text",
+      "title": "The question",
+      "paragraphs": [
+        "Companies put real thought into their logos, and earlier studies link logo design to how investors and customers perceive a brand. We asked a sharper question: once you already know a company's industry, whether it's based in the US and when it was founded, does its logo tell you anything more about whether it will raise at least $1 million, get acquired or go public?",
+        "We started from about 50,000 Crunchbase records, matched them to a 2.8-million-record Crunchbase dataset, pulled each company's logo from its domain, and cleaned out parked-domain placeholders and repeated generic icons with perceptual hashing, leaving 20,245 usable records."
+      ]
+    },
+    {
+      "type": "cards",
+      "title": "What I owned",
+      "items": [
+        {
+          "title": "Does the logo add anything?",
+          "text": "Regularized logistic regression on 13,910 training and 3,478 held-out companies. Adding logo features to a baseline of sector, US origin and founding year raised AUROC from 0.724 to 0.732 (DeLong p = 0.011).",
+          "highlight": true
+        },
+        {
+          "title": "Is the gain real?",
+          "text": "Shuffled logo features among companies with the same sector, US status and founding year 1,000 times: no shuffle beat +0.0018, against the observed +0.0080. The gain was positive in all 25 cross-validation folds."
+        },
+        {
+          "title": "Funding vs. acquisition",
+          "text": "Refitting per outcome showed where the signal lives: +0.0132 AUROC for raising $1M or more (p < 0.001), but only +0.0025 for acquisition (p = 0.42)."
+        },
+        {
+          "title": "A logo design score",
+          "text": "Combined polish, memorability and typicality into one within-sector ranking. Success rates rose from 62.5% in the lowest fifth to 73.4% in the highest (trend z = 9.94, p < 0.001), and the ranking held up when weights changed."
+        }
+      ]
+    },
+    {
+      "type": "gallery",
+      "title": "Results",
+      "images": [
+        {
+          "src": "/images/projects/business-logos/auroc-gain.webp",
+          "alt": "Chart: real logos add 0.0080 AUROC while no shuffled-logo run beats 0.0018",
+          "caption": "Real logos vs. 1,000 shuffled-logo runs"
+        },
+        {
+          "src": "/images/projects/business-logos/gain-by-outcome.webp",
+          "alt": "Chart: the AUROC gain shows up for raising money, not for acquisitions",
+          "caption": "The gain shows up in money raised, not acquisitions"
+        },
+        {
+          "src": "/images/projects/business-logos/design-score-fifths.webp",
+          "alt": "Chart: success rate by fifth of the design score, from 62.5% to 73.4%",
+          "caption": "Success rate by design-score fifth"
+        },
+        {
+          "src": "/images/projects/business-logos/odds-ratios.webp",
+          "alt": "Chart: adjusted odds ratios for each logo score after controlling for sector, US origin and founding year",
+          "caption": "Effects after controlling for sector, US origin and year"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "title": "What we found",
+      "items": [
+        "Logo type alone (wordmark, emblem, lettermark and so on) had only a weak association with success",
+        "More polished logos, and logos that look more like their industry peers, were linked to more success",
+        "The predictive gain from logos is small but consistent, and clearest for raising money",
+        "Logos were collected after some outcomes happened, so the next step is testing archived logos from earlier in each company's history"
+      ]
+    }
+  ],
+  "seo": {
+    "description": "CSE 519 data science project: do startup logos predict funding? Logo features raised held-out AUROC from 0.724 to 0.732 across 17,388 companies."
+  }
+}

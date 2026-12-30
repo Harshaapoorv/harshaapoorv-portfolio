@@ -22,6 +22,10 @@
       "to": "/projects"
     },
     {
+      "label": "Articles",
+      "to": "/articles"
+    },
+    {
       "label": "Contact",
       "to": "/contact"
     }
@@ -157,7 +161,7 @@
       {
         "label": "CH. 04 · NOW",
         "title": "Stony Brook",
-        "text": "MS CS (AI/ML). Graduate TA. CP Club Secretary. Cricket team.",
+        "text": "MS CS (AI/ML), 3.89 GPA. Data science research on startup logos. CP Club Secretary. Cricket semifinals.",
         "to": "/about"
       }
     ]
@@ -207,6 +211,15 @@
     "notFound": {
       "heading": "This panel is missing from the comic.",
       "text": "The page you're looking for doesn't exist or has moved."
+    },
+    "articles": {
+      "label": "IN THE NEWS",
+      "heading": "Articles",
+      "intro": "Stories about the teams and clubs I'm part of at Stony Brook, from SBU News."
     }
+  },
+  "articles": {
+    "label": "IN THE NEWS",
+    "heading": "Articles"
   }
 }

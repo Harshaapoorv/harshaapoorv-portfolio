@@ -7,9 +7,11 @@ import siteJson from "@content/site.json";
 import aboutJson from "@content/about.json";
 import {
   aboutSchema,
+  articleSchema,
   experienceSchema,
   projectSchema,
   siteSchema,
+  type Article,
   type Experience,
   type Project,
 } from "./schema";
@@ -48,6 +50,11 @@ export const experiences: Experience[] = loadCollection(
   import.meta.glob("/content/experience/*.json", { eager: true, import: "default" }),
   experienceSchema,
 ).sort((a, b) => a.order - b.order);
+
+export const articles: Article[] = loadCollection(
+  import.meta.glob("/content/articles/*.json", { eager: true, import: "default" }),
+  articleSchema,
+).sort((a, b) => b.date.localeCompare(a.date));
 
 export const featuredProjects = projects.filter((p) => p.featured);
 
