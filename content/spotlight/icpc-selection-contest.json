@@ -12,7 +12,10 @@
       "url": "https://news.stonybrook.edu/computer-science/stony-brook-programmers-compete-for-a-spot-on-the-icpc-regional-teams/",
       "primary": true
     },
-    { "label": "My CP Club role", "url": "/experience/cp-club-secretary" }
+    {
+      "label": "My CP Club role",
+      "url": "/experience/cp-club-secretary"
+    }
   ],
   "sections": [
     {
@@ -22,6 +25,21 @@
         "Every fall, Stony Brook's Competitive Programming Club (CompProg) runs a selection contest to build the university's ICPC teams. This year's was a four-hour contest of nine algorithm problems on HackerRank, ranked by problems solved and then by time.",
         "The top performers are grouped into teams of three that train together for the ICPC Greater New York Regional, with the strongest aiming for the 2027 ICPC World Finals."
       ]
+    },
+    {
+      "type": "gallery",
+      "title": "Photos",
+      "images": [
+        {
+          "src": "/images/spotlight/icpc-selection-contest/winners.webp",
+          "alt": "CompProg members and selection contest winners holding certificates in front of the Selection Contest slides",
+          "caption": "Selection contest winners with the CompProg team"
+        }
+      ]
     }
-  ]
+  ],
+  "cover": {
+    "src": "/images/spotlight/icpc-selection-contest/winners.webp",
+    "alt": "CompProg members and selection contest winners holding certificates in front of the Selection Contest slides"
+  }
 }
